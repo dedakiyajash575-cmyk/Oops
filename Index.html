@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OOP in Java — Class Presentation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0f;--bg2:#111118;--bg3:#16161f;--bg4:#1c1c28;
+  --accent:#6c63ff;--accent2:#ff6584;--accent3:#43e8a6;--accent4:#ffd166;
+  --text:#f0f0f8;--text2:#a0a0c0;--text3:#606080;
+  --border:rgba(108,99,255,0.2);--card:rgba(22,22,31,0.97);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+
+/* ── NAV ── */
+nav{background:rgba(10,10,15,0.92);border-bottom:1px solid var(--border);padding:0 2rem;position:sticky;top:0;z-index:50;backdrop-filter:blur(10px)}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:56px}
+.nav-logo{font-size:1rem;font-weight:700;color:var(--accent);font-family:monospace;letter-spacing:-0.02em}
+.nav-links{display:flex;gap:1.5rem;list-style:none}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:0.85rem;transition:color 0.2s}
+.nav-links a:hover{color:var(--accent)}
+
+/* ── HERO ── */
+.hero{padding:5rem 2rem 3rem;text-align:center;position:relative;overflow:hidden;background:radial-gradient(ellipse 80% 50% at 50% 20%,rgba(108,99,255,0.10) 0%,transparent 70%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(108,99,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(108,99,255,0.04) 1px,transparent 1px);background-size:40px 40px;pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(108,99,255,0.1);border:1px solid rgba(108,99,255,0.3);border-radius:100px;padding:5px 14px;font-size:0.75rem;color:var(--accent);margin-bottom:1.25rem;font-family:monospace}
+.blink{animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+h1.htitle{font-size:clamp(2rem,5vw,3.8rem);font-weight:800;line-height:1.1;letter-spacing:-0.03em;margin-bottom:0.75rem}
+.htitle .a1{color:var(--accent)}.htitle .a2{color:var(--accent3)}
+.hsub{color:var(--text2);font-size:1rem;max-width:480px;margin:0 auto 1.5rem}
+.hmeta{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap}
+.hmeta-item{display:flex;align-items:center;gap:6px;font-size:0.8rem;color:var(--text3)}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex-shrink:0}
+.d1{background:var(--accent)}.d2{background:var(--accent3)}.d3{background:var(--accent2)}.d4{background:var(--accent4)}
+
+/* ── LAYOUT ── */
+section{padding:3.5rem 2rem;max-width:1100px;margin:0 auto}
+.slabel{font-family:monospace;font-size:0.72rem;color:var(--accent);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.5rem}
+.stitle{font-size:clamp(1.6rem,2.5vw,2.2rem);font-weight:700;letter-spacing:-0.02em;margin-bottom:0.75rem}
+.stitle span{color:var(--accent)}
+.sdesc{color:var(--text2);font-size:0.92rem;max-width:580px;margin-bottom:2.5rem}
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(108,99,255,0.2),transparent);max-width:1100px;margin:0 auto}
+
+/* ── PILLAR CARDS ── */
+.pillars-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.25rem}
+.pillar-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;position:relative;overflow:hidden;cursor:pointer;transition:transform 0.18s,border-color 0.18s;user-select:none}
+.pillar-card:hover{transform:translateY(-5px);border-color:rgba(108,99,255,0.45)}
+.pillar-card.active{border-color:rgba(108,99,255,0.5)}
+.pillar-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:16px 16px 0 0}
+.enc::before{background:var(--accent)}.inh::before{background:var(--accent3)}.pol::before{background:var(--accent2)}.abs::before{background:var(--accent4)}
+.pillar-icon{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;font-size:1.3rem}
+.enc .pillar-icon{background:rgba(108,99,255,0.12)}.inh .pillar-icon{background:rgba(67,232,166,0.1)}.pol .pillar-icon{background:rgba(255,101,132,0.1)}.abs .pillar-icon{background:rgba(255,209,102,0.1)}
+.pnum{font-family:monospace;font-size:0.68rem;color:var(--text3);margin-bottom:0.4rem}
+.pname{font-size:1.1rem;font-weight:700;margin-bottom:0.6rem;letter-spacing:-0.01em}
+.enc .pname{color:var(--accent)}.inh .pname{color:var(--accent3)}.pol .pname{color:var(--accent2)}.abs .pname{color:var(--accent4)}
+.pdesc{font-size:0.85rem;color:var(--text2);line-height:1.6}
+.pkw{display:inline-block;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:5px;padding:2px 7px;font-family:monospace;font-size:0.7rem;color:var(--text3);margin-top:0.75rem}
+.pclick{font-size:0.75rem;color:var(--text3);margin-top:0.75rem;display:flex;align-items:center;gap:4px;transition:color 0.2s}
+.pillar-card:hover .pclick{color:var(--accent)}
+.arrow{display:inline-block;transition:transform 0.25s}
+
+/* ── DETAIL PANEL ── */
+.detail-panel{overflow:hidden;max-height:0;transition:max-height 0.55s cubic-bezier(0.4,0,0.2,1),opacity 0.35s;opacity:0;grid-column:1/-1}
+.detail-panel.open{max-height:1400px;opacity:1}
+.detail-inner{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:2rem;margin-top:0.5rem}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+@media(max-width:640px){.detail-grid{grid-template-columns:1fr}}
+.detail-section-title{font-size:0.72rem;font-family:monospace;text-transform:uppercase;letter-spacing:0.08em;color:var(--text3);margin-bottom:0.75rem}
+.detail-heading{font-size:1rem;font-weight:700;margin-bottom:0.5rem}
+.detail-text{font-size:0.875rem;color:var(--text2);line-height:1.7}
+
+/* ── CODE BLOCKS ── */
+.code-block{background:#0c0c13;border:1px solid rgba(108,99,255,0.18);border-radius:10px;padding:1.25rem;font-family:'Courier New',monospace;font-size:0.8rem;line-height:1.85;overflow-x:auto;white-space:pre}
+.kw{color:#c792ea}.cn{color:#82aaff}.fn{color:#82aaff}.st{color:#c3e88d}.cm{color:#546e7a;font-style:italic}.num{color:#f78c6c}.op{color:#89ddff}.prop{color:#ffcb6b}.type{color:#ffcb6b}
+
+/* ── FEATURE LIST ── */
+.feature-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+.feature-list li{display:flex;align-items:flex-start;gap:8px;font-size:0.875rem;color:var(--text2)}
+.feature-list li::before{content:'→';color:var(--accent);font-size:0.8rem;margin-top:2px;flex-shrink:0}
+
+/* ── EXAMPLE BOXES ── */
+.example-box{background:rgba(108,99,255,0.06);border:1px solid rgba(108,99,255,0.15);border-radius:10px;padding:1rem;margin-top:1rem}
+.example-box.g{background:rgba(67,232,166,0.05);border-color:rgba(67,232,166,0.15)}
+.example-box.p{background:rgba(255,101,132,0.05);border-color:rgba(255,101,132,0.15)}
+.example-box.y{background:rgba(255,209,102,0.05);border-color:rgba(255,209,102,0.15)}
+.example-label{font-size:0.7rem;font-family:monospace;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px}
+.el-enc{color:var(--accent)}.g .example-label{color:var(--accent3)}.p .example-label{color:var(--accent2)}.y .example-label{color:var(--accent4)}
+.example-text{font-size:0.85rem;color:var(--text2)}
+
+/* ── CLOSE BUTTON ── */
+.close-btn{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:6px 14px;color:var(--text3);font-size:0.8rem;cursor:pointer;margin-top:1.25rem;transition:all 0.2s;width:fit-content;font-family:inherit}
+.close-btn:hover{background:rgba(255,255,255,0.08);color:var(--text)}
+
+/* ── TABS ── */
+.tabs{display:flex;gap:4px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:4px;margin-bottom:1.5rem;flex-wrap:wrap}
+.tab-btn{padding:7px 16px;border-radius:7px;border:none;background:transparent;color:var(--text2);font-family:inherit;font-size:0.85rem;cursor:pointer;transition:all 0.2s;font-weight:500}
+.tab-btn.active{background:var(--accent);color:white}
+.tab-btn:hover:not(.active){background:rgba(255,255,255,0.05);color:var(--text)}
+.tab-panel{display:none}.tab-panel.active{display:block}
+
+/* ── TREE / DIAGRAM ── */
+.tree-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:2rem;overflow-x:auto;text-align:center}
+.tree{display:inline-flex;flex-direction:column;align-items:center;gap:0;min-width:420px}
+.tree-row{display:flex;gap:1.5rem;justify-content:center;align-items:flex-start}
+.tree-node{border-radius:10px;padding:0.65rem 1.1rem;text-align:center;min-width:120px;cursor:pointer;transition:transform 0.15s,border-color 0.2s,background 0.2s;user-select:none;background:var(--bg3)}
+.tree-node:hover{transform:scale(1.05)}
+.node-title{font-weight:700;font-size:0.9rem;margin-bottom:2px}
+.node-type{font-family:monospace;font-size:0.65rem;color:var(--text3)}
+.n-abs{border:2px dashed rgba(255,209,102,0.45)}.n-abs .node-title{color:var(--accent4)}
+.n-par{border:1px solid rgba(108,99,255,0.4)}.n-par .node-title{color:var(--accent)}
+.n-chi{border:1px solid rgba(67,232,166,0.4)}.n-chi .node-title{color:var(--accent3)}
+.n-chi2{border:1px solid rgba(255,101,132,0.4)}.n-chi2 .node-title{color:var(--accent2)}
+.n-chi3{border:1px solid rgba(255,209,102,0.4)}.n-chi3 .node-title{color:var(--accent4)}
+.vline{width:2px;height:28px;background:rgba(108,99,255,0.3);margin:0 auto}
+.hline-wrap{position:relative;height:2px;margin:0 auto}
+.hline-wrap::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:rgba(108,99,255,0.25)}
+
+/* Tree detail popups */
+.tree-detail{max-height:0;overflow:hidden;transition:max-height 0.45s ease,opacity 0.3s;opacity:0;background:rgba(22,22,31,0.9);border:1px solid var(--border);border-radius:12px;margin-top:0.75rem;width:100%}
+.tree-detail.open{max-height:600px;opacity:1}
+.tree-detail-inner{padding:1.25rem;display:flex;gap:1.5rem;flex-wrap:wrap}
+.tdi-section{flex:1;min-width:160px}
+.tdi-title{font-size:0.7rem;font-family:monospace;text-transform:uppercase;letter-spacing:0.08em;color:var(--text3);margin-bottom:0.5rem}
+.tdi-text{font-size:0.85rem;color:var(--text2);line-height:1.6}
+.tdi-code{font-family:'Courier New',monospace;font-size:0.78rem;color:var(--accent3);background:rgba(67,232,166,0.07);border:1px solid rgba(67,232,166,0.15);padding:8px 12px;border-radius:8px;margin-top:8px;line-height:1.7}
+.tdi-code code{color:var(--accent3);font-family:inherit}
+
+/* ── SUMMARY TABLE ── */
+.summary-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:0.875rem}
+th{padding:0.7rem 1rem;text-align:left;font-weight:600;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--text3);border-bottom:1px solid var(--border)}
+td{padding:0.85rem 1rem;border-bottom:1px solid rgba(255,255,255,0.03);vertical-align:top;color:var(--text2)}
+tr:hover td{background:rgba(255,255,255,0.02)}
+tr:last-child td{border-bottom:none}
+.tag{display:inline-flex;align-items:center;border-radius:6px;padding:3px 10px;font-size:0.75rem;font-weight:500}
+.t1{background:rgba(108,99,255,0.12);color:var(--accent);border:1px solid rgba(108,99,255,0.2)}
+.t2{background:rgba(67,232,166,0.09);color:var(--accent3);border:1px solid rgba(67,232,166,0.2)}
+.t3{background:rgba(255,101,132,0.09);color:var(--accent2);border:1px solid rgba(255,101,132,0.2)}
+.t4{background:rgba(255,209,102,0.09);color:var(--accent4);border:1px solid rgba(255,209,102,0.2)}
+code{font-family:'Courier New',monospace;font-size:0.78rem;color:var(--accent3)}
+
+/* ── FOOTER ── */
+footer{text-align:center;padding:2.5rem 2rem;border-top:1px solid var(--border);color:var(--text3);font-size:0.82rem}
+footer span{color:var(--accent)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .nav-links{gap:1rem}
+  .tree-detail-inner{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">OOP.java</div>
+    <ul class="nav-links">
+      <li><a href="#pillars">Pillars</a></li>
+      <li><a href="#code">Code</a></li>
+      <li><a href="#diagram">Diagram</a></li>
+      <li><a href="#summary">Summary</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div style="position:relative;z-index:1;max-width:760px;margin:0 auto">
+    <div class="hero-badge"><span class="blink">●</span> Java Project Presentation</div>
+    <h1 class="htitle">Object-Oriented<br><span class="a1">Programming</span> in <span class="a2">Java</span></h1>
+    <p class="hsub">Click on any pillar card or class node below to explore detailed explanations, code examples, and real-world analogies.</p>
+    <div class="hmeta">
+      <div class="hmeta-item"><span class="dot d1"></span>Encapsulation</div>
+      <div class="hmeta-item"><span class="dot d2"></span>Inheritance</div>
+      <div class="hmeta-item"><span class="dot d3"></span>Polymorphism</div>
+      <div class="hmeta-item"><span class="dot d4"></span>Abstraction</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════ PILLARS ═══════════════ -->
+<section id="pillars">
+  <div class="slabel">// Click to Explore</div>
+  <h2 class="stitle">The Four <span>Pillars</span> of OOP</h2>
+  <p class="sdesc">Click on any pillar to expand its full detail — definition, code, real-world analogy, and key features.</p>
+
+  <div class="pillars-grid" id="pillarsGrid">
+
+    <!-- ENCAPSULATION -->
+    <div class="pillar-card enc" onclick="togglePillar('enc',0)">
+      <div class="pillar-icon">🔒</div>
+      <div class="pnum">01</div>
+      <div class="pname">Encapsulation</div>
+      <p class="pdesc">Wrapping data and methods inside a class, restricting direct access using access modifiers.</p>
+      <div class="pkw">private · getter · setter</div>
+      <div class="pclick"><span class="arrow" id="arr-enc">▶</span> Click to expand</div>
+    </div>
+
+    <div class="detail-panel" id="dp-enc">
+      <div class="detail-inner">
+        <div class="detail-grid">
+          <div>
+            <div class="detail-section-title">What is Encapsulation?</div>
+            <div class="detail-heading" style="color:var(--accent)">Protecting Your Data</div>
+            <p class="detail-text">Encapsulation is the mechanism of bundling data (variables) and the methods that operate on that data within a single unit — the class. It restricts direct access to some components using <code>private</code>, <code>protected</code>, and <code>public</code> keywords.</p>
+            <div class="example-box" style="margin-top:1rem">
+              <div class="example-label el-enc">Real-World Analogy</div>
+              <p class="example-text">Think of a <strong>capsule medicine</strong> — the medicine (data) is inside the capsule shell (class). You cannot touch the medicine directly, but you can take it through the designated method (swallowing).</p>
+            </div>
+            <ul class="feature-list" style="margin-top:1rem">
+              <li>Hides internal state from the outside world</li>
+              <li>Access only via public getter/setter methods</li>
+              <li>Setters can validate data before assignment</li>
+              <li>Improves maintainability and flexibility</li>
+            </ul>
+          </div>
+          <div>
+            <div class="detail-section-title">Java Code Example</div>
+            <div class="code-block"><span class="kw">public class</span> <span class="cn">BankAccount</span> {
+
+  <span class="cm">// Private — hidden from outside</span>
+  <span class="kw">private</span> <span class="type">double</span> balance;
+  <span class="kw">private</span> <span class="type">String</span> pin;
+
+  <span class="kw">public</span> <span class="fn">BankAccount</span>(<span class="type">double</span> b) {
+    <span class="kw">this</span>.balance <span class="op">=</span> b;
+  }
+
+  <span class="cm">// Getter — read access</span>
+  <span class="kw">public double</span> <span class="fn">getBalance</span>() {
+    <span class="kw">return</span> balance;
+  }
+
+  <span class="cm">// Setter — write with validation</span>
+  <span class="kw">public void</span> <span class="fn">deposit</span>(<span class="type">double</span> amt) {
+    <span class="kw">if</span> (amt <span class="op">&gt;</span> <span class="num">0</span>)
+      balance <span class="op">+=</span> amt;
+    <span class="kw">else</span>
+      System.out.<span class="fn">println</span>(<span class="st">"Invalid amount"</span>);
+  }
+}</div>
+          </div>
+        </div>
+        <button class="close-btn" onclick="togglePillar('enc',0)">▲ Close</button>
+      </div>
+    </div>
+
+    <!-- INHERITANCE -->
+    <div class="pillar-card inh" onclick="togglePillar('inh',1)">
+      <div class="pillar-icon">🧬</div>
+      <div class="pnum">02</div>
+      <div class="pname">Inheritance</div>
+      <p class="pdesc">A child class acquires properties and behaviors of a parent class, enabling code reuse and hierarchical relationships.</p>
+      <div class="pkw">extends · super · parent</div>
+      <div class="pclick"><span class="arrow" id="arr-inh">▶</span> Click to expand</div>
+    </div>
+
+    <div class="detail-panel" id="dp-inh">
+      <div class="detail-inner">
+        <div class="detail-grid">
+          <div>
+            <div class="detail-section-title">What is Inheritance?</div>
+            <div class="detail-heading" style="color:var(--accent3)">IS-A Relationship</div>
+            <p class="detail-text">Inheritance allows a new class (child/subclass) to acquire properties and methods of an existing class (parent/superclass) using the <code>extends</code> keyword. This promotes code reusability and establishes a parent-child hierarchy.</p>
+            <div class="example-box g" style="margin-top:1rem">
+              <div class="example-label">Real-World Analogy</div>
+              <p class="example-text">A <strong>child inherits traits from parents</strong> — eye color, height tendencies, etc. Similarly a <code>Car</code> class inherits <code>speed</code> and <code>brand</code> from <code>Vehicle</code>, and adds its own <code>doors</code> property.</p>
+            </div>
+            <ul class="feature-list" style="margin-top:1rem">
+              <li>Single inheritance: one parent class only</li>
+              <li>Multi-level: A extends B extends C</li>
+              <li><code>super()</code> calls the parent constructor</li>
+              <li>Java does NOT support multiple class inheritance</li>
+              <li>Interfaces allow multiple inheritance behavior</li>
+            </ul>
+          </div>
+          <div>
+            <div class="detail-section-title">Types of Inheritance</div>
+            <div class="code-block"><span class="cm">// Single Inheritance</span>
+<span class="kw">class</span> <span class="cn">Animal</span> {
+  <span class="type">String</span> name;
+  <span class="kw">void</span> <span class="fn">eat</span>() { System.out.<span class="fn">println</span>(<span class="st">"eating"</span>); }
+}
+<span class="kw">class</span> <span class="cn">Dog</span> <span class="kw">extends</span> <span class="cn">Animal</span> {
+  <span class="kw">void</span> <span class="fn">bark</span>() { System.out.<span class="fn">println</span>(<span class="st">"Woof!"</span>); }
+}
+
+<span class="cm">// Multi-level Inheritance</span>
+<span class="kw">class</span> <span class="cn">Vehicle</span> { <span class="type">int</span> speed; }
+<span class="kw">class</span> <span class="cn">Car</span> <span class="kw">extends</span> <span class="cn">Vehicle</span> {
+  <span class="type">int</span> doors;
+}
+<span class="kw">class</span> <span class="cn">ElectricCar</span> <span class="kw">extends</span> <span class="cn">Car</span> {
+  <span class="type">int</span> battery;
+  <span class="kw">public</span> <span class="fn">ElectricCar</span>() {
+    <span class="kw">super</span>(); <span class="cm">// calls Car constructor</span>
+  }
+}</div>
+          </div>
+        </div>
+        <button class="close-btn" onclick="togglePillar('inh',1)">▲ Close</button>
+      </div>
+    </div>
+
+    <!-- POLYMORPHISM -->
+    <div class="pillar-card pol" onclick="togglePillar('pol',2)">
+      <div class="pillar-icon">🔀</div>
+      <div class="pnum">03</div>
+      <div class="pname">Polymorphism</div>
+      <p class="pdesc">One method name, many forms. Achieved through method overriding (runtime) and method overloading (compile-time).</p>
+      <div class="pkw">@Override · overload</div>
+      <div class="pclick"><span class="arrow" id="arr-pol">▶</span> Click to expand</div>
+    </div>
+
+    <div class="detail-panel" id="dp-pol">
+      <div class="detail-inner">
+        <div class="detail-grid">
+          <div>
+            <div class="detail-section-title">What is Polymorphism?</div>
+            <div class="detail-heading" style="color:var(--accent2)">One Name, Many Forms</div>
+            <p class="detail-text">Polymorphism means "many forms." In Java it appears in two ways: <strong>Compile-time</strong> (method overloading — same method name, different parameters) and <strong>Runtime</strong> (method overriding — child class redefines the parent's method).</p>
+            <div class="example-box p" style="margin-top:1rem">
+              <div class="example-label">Real-World Analogy</div>
+              <p class="example-text">A <strong>person behaves differently</strong> in different roles — as a student, an employee, a son or daughter. Same person, different behavior based on context. Similarly, <code>Animal.sound()</code> gives "Woof" for Dog and "Meow" for Cat.</p>
+            </div>
+            <ul class="feature-list" style="margin-top:1rem">
+              <li>Overloading: same name, different parameters</li>
+              <li>Overriding: child redefines parent method</li>
+              <li><code>@Override</code> annotation is best practice</li>
+              <li>Runtime polymorphism uses dynamic dispatch</li>
+            </ul>
+          </div>
+          <div>
+            <div class="detail-section-title">Both Types in Code</div>
+            <div class="code-block"><span class="cm">// OVERLOADING (compile-time)</span>
+<span class="kw">class</span> <span class="cn">MathHelper</span> {
+  <span class="kw">int</span> <span class="fn">add</span>(<span class="type">int</span> a, <span class="type">int</span> b) { <span class="kw">return</span> a+b; }
+  <span class="kw">double</span> <span class="fn">add</span>(<span class="type">double</span> a, <span class="type">double</span> b){ <span class="kw">return</span> a+b; }
+  <span class="kw">int</span> <span class="fn">add</span>(<span class="type">int</span> a, <span class="type">int</span> b, <span class="type">int</span> c){ <span class="kw">return</span> a+b+c; }
+}
+
+<span class="cm">// OVERRIDING (runtime)</span>
+<span class="kw">class</span> <span class="cn">Animal</span> {
+  <span class="kw">void</span> <span class="fn">sound</span>() { System.out.<span class="fn">println</span>(<span class="st">"..."</span>); }
+}
+<span class="kw">class</span> <span class="cn">Dog</span> <span class="kw">extends</span> <span class="cn">Animal</span> {
+  <span class="prop">@Override</span>
+  <span class="kw">void</span> <span class="fn">sound</span>() { System.out.<span class="fn">println</span>(<span class="st">"Woof!"</span>); }
+}
+<span class="kw">class</span> <span class="cn">Cat</span> <span class="kw">extends</span> <span class="cn">Animal</span> {
+  <span class="prop">@Override</span>
+  <span class="kw">void</span> <span class="fn">sound</span>() { System.out.<span class="fn">println</span>(<span class="st">"Meow!"</span>); }
+}
+<span class="cm">// Animal a = new Dog(); a.sound() → Woof!</span></div>
+          </div>
+        </div>
+        <button class="close-btn" onclick="togglePillar('pol',2)">▲ Close</button>
+      </div>
+    </div>
+
+    <!-- ABSTRACTION -->
+    <div class="pillar-card abs" onclick="togglePillar('abs',3)">
+      <div class="pillar-icon">🎭</div>
+      <div class="pnum">04</div>
+      <div class="pname">Abstraction</div>
+      <p class="pdesc">Hiding complex implementation details and showing only essential features using abstract classes and interfaces.</p>
+      <div class="pkw">abstract · interface</div>
+      <div class="pclick"><span class="arrow" id="arr-abs">▶</span> Click to expand</div>
+    </div>
+
+    <div class="detail-panel" id="dp-abs">
+      <div class="detail-inner">
+        <div class="detail-grid">
+          <div>
+            <div class="detail-section-title">What is Abstraction?</div>
+            <div class="detail-heading" style="color:var(--accent4)">Hide Complexity, Show Essentials</div>
+            <p class="detail-text">Abstraction means showing only <em>what</em> an object does, not <em>how</em> it does it. Achieved via <code>abstract</code> classes (partial abstraction) and <code>interface</code> (100% abstraction). Abstract classes cannot be instantiated directly.</p>
+            <div class="example-box y" style="margin-top:1rem">
+              <div class="example-label">Real-World Analogy</div>
+              <p class="example-text">A <strong>TV remote</strong> — you press "Volume Up" and the TV gets louder. You do not need to know the internal circuit logic. The remote is an abstraction layer over complex electronics.</p>
+            </div>
+            <ul class="feature-list" style="margin-top:1rem">
+              <li>Abstract class can have both abstract and concrete methods</li>
+              <li>Interface: all methods are abstract by default</li>
+              <li>A class can implement multiple interfaces</li>
+              <li>Abstract class cannot be instantiated with <code>new</code></li>
+              <li>Subclass must implement all abstract methods</li>
+            </ul>
+          </div>
+          <div>
+            <div class="detail-section-title">Abstract Class vs Interface</div>
+            <div class="code-block"><span class="cm">// Abstract class — partial abstraction</span>
+<span class="kw">abstract class</span> <span class="cn">Shape</span> {
+  <span class="kw">abstract double</span> <span class="fn">area</span>(); <span class="cm">// must override</span>
+  <span class="kw">void</span> <span class="fn">display</span>() {       <span class="cm">// concrete method</span>
+    System.out.<span class="fn">println</span>(<span class="st">"Area: "</span> <span class="op">+</span> <span class="fn">area</span>());
+  }
+}
+<span class="kw">class</span> <span class="cn">Circle</span> <span class="kw">extends</span> <span class="cn">Shape</span> {
+  <span class="type">double</span> r;
+  <span class="prop">@Override</span>
+  <span class="kw">double</span> <span class="fn">area</span>() { <span class="kw">return</span> <span class="num">3.14</span> <span class="op">*</span> r <span class="op">*</span> r; }
+}
+
+<span class="cm">// Interface — 100% abstraction</span>
+<span class="kw">interface</span> <span class="cn">Flyable</span> {
+  <span class="kw">void</span> <span class="fn">fly</span>();
+  <span class="kw">void</span> <span class="fn">land</span>();
+}
+<span class="kw">class</span> <span class="cn">Bird</span> <span class="kw">implements</span> <span class="cn">Flyable</span> {
+  <span class="kw">public void</span> <span class="fn">fly</span>()  { System.out.<span class="fn">println</span>(<span class="st">"Flying!"</span>); }
+  <span class="kw">public void</span> <span class="fn">land</span>() { System.out.<span class="fn">println</span>(<span class="st">"Landing!"</span>); }
+}</div>
+          </div>
+        </div>
+        <button class="close-btn" onclick="togglePillar('abs',3)">▲ Close</button>
+      </div>
+    </div>
+
+  </div><!-- /pillars-grid -->
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════ CODE SECTION ═══════════════ -->
+<section id="code">
+  <div class="slabel">// Code Examples</div>
+  <h2 class="stitle">Java <span>Implementation</span></h2>
+  <p class="sdesc">Complete Vehicle Management System showing all four pillars working together.</p>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('c-enc')">Encapsulation</button>
+    <button class="tab-btn" onclick="switchTab('c-inh')">Inheritance</button>
+    <button class="tab-btn" onclick="switchTab('c-pol')">Polymorphism</button>
+    <button class="tab-btn" onclick="switchTab('c-abs')">Abstraction</button>
+    <button class="tab-btn" onclick="switchTab('c-main')">Main.java</button>
+  </div>
+
+  <div id="tab-c-enc" class="tab-panel active">
+    <div class="code-block"><span class="kw">public class</span> <span class="cn">Vehicle</span> {
+  <span class="kw">private</span> <span class="type">String</span> brand;
+  <span class="kw">private</span> <span class="type">int</span>    speed;
+  <span class="kw">private</span> <span class="type">double</span> fuelLevel;
+
+  <span class="kw">public</span> <span class="fn">Vehicle</span>(<span class="type">String</span> brand, <span class="type">int</span> speed) {
+    <span class="kw">this</span>.brand     <span class="op">=</span> brand;
+    <span class="kw">this</span>.speed     <span class="op">=</span> speed;
+    <span class="kw">this</span>.fuelLevel <span class="op">=</span> <span class="num">100.0</span>;
+  }
+  <span class="kw">public</span> <span class="type">String</span> <span class="fn">getBrand</span>()    { <span class="kw">return</span> brand; }
+  <span class="kw">public</span> <span class="type">int</span>    <span class="fn">getSpeed</span>()    { <span class="kw">return</span> speed; }
+  <span class="kw">public</span> <span class="type">double</span> <span class="fn">getFuelLevel</span>(){ <span class="kw">return</span> fuelLevel; }
+
+  <span class="kw">public void</span> <span class="fn">setSpeed</span>(<span class="type">int</span> s) {
+    <span class="kw">if</span> (s <span class="op">&gt;</span> <span class="num">0</span> <span class="op">&amp;&amp;</span> s <span class="op">&lt;=</span> <span class="num">300</span>) speed <span class="op">=</span> s;
+    <span class="kw">else</span> System.out.<span class="fn">println</span>(<span class="st">"Invalid speed!"</span>);
+  }
+}</div>
+  </div>
+
+  <div id="tab-c-inh" class="tab-panel">
+    <div class="code-block"><span class="kw">class</span> <span class="cn">Car</span> <span class="kw">extends</span> <span class="cn">Vehicle</span> {
+  <span class="kw">private int</span> doors;
+  <span class="kw">public</span> <span class="fn">Car</span>(<span class="type">String</span> b, <span class="type">int</span> s, <span class="type">int</span> d) {
+    <span class="kw">super</span>(b, s);
+    doors <span class="op">=</span> d;
+  }
+  <span class="kw">public void</span> <span class="fn">honk</span>() { System.out.<span class="fn">println</span>(<span class="st">"Beep!"</span>); }
+  <span class="kw">public int</span>  <span class="fn">getDoors</span>() { <span class="kw">return</span> doors; }
+}
+
+<span class="kw">class</span> <span class="cn">ElectricCar</span> <span class="kw">extends</span> <span class="cn">Car</span> {
+  <span class="kw">private int</span> batteryLevel;
+  <span class="kw">public</span> <span class="fn">ElectricCar</span>(<span class="type">String</span> b, <span class="type">int</span> s) {
+    <span class="kw">super</span>(b, s, <span class="num">4</span>);
+    batteryLevel <span class="op">=</span> <span class="num">100</span>;
+  }
+  <span class="kw">public void</span> <span class="fn">charge</span>() {
+    batteryLevel <span class="op">=</span> <span class="num">100</span>;
+    System.out.<span class="fn">println</span>(<span class="st">"Fully charged!"</span>);
+  }
+}
+
+<span class="kw">class</span> <span class="cn">Truck</span> <span class="kw">extends</span> <span class="cn">Vehicle</span> {
+  <span class="kw">private double</span> loadCapacity;
+  <span class="kw">public</span> <span class="fn">Truck</span>(<span class="type">String</span> b, <span class="type">int</span> s, <span class="type">double</span> cap){
+    <span class="kw">super</span>(b, s);
+    loadCapacity <span class="op">=</span> cap;
+  }
+}</div>
+  </div>
+
+  <div id="tab-c-pol" class="tab-panel">
+    <div class="code-block"><span class="cm">// Runtime Polymorphism — @Override</span>
+<span class="kw">class</span> <span class="cn">Vehicle</span> {
+  <span class="kw">public void</span> <span class="fn">describe</span>() {
+    System.out.<span class="fn">println</span>(<span class="st">"I am a Vehicle"</span>);
+  }
+}
+<span class="kw">class</span> <span class="cn">Car</span> <span class="kw">extends</span> <span class="cn">Vehicle</span> {
+  <span class="prop">@Override</span>
+  <span class="kw">public void</span> <span class="fn">describe</span>() {
+    System.out.<span class="fn">println</span>(<span class="st">"I am a Car with "</span> <span class="op">+</span> doors <span class="op">+</span> <span class="st">" doors"</span>);
+  }
+}
+<span class="kw">class</span> <span class="cn">Truck</span> <span class="kw">extends</span> <span class="cn">Vehicle</span> {
+  <span class="prop">@Override</span>
+  <span class="kw">public void</span> <span class="fn">describe</span>() {
+    System.out.<span class="fn">println</span>(<span class="st">"I am a heavy Truck!"</span>);
+  }
+}
+
+<span class="cm">// Compile-time Polymorphism — Overloading</span>
+<span class="kw">class</span> <span class="cn">FuelCalculator</span> {
+  <span class="kw">double</span> <span class="fn">cost</span>(<span class="type">int</span> litres) { <span class="kw">return</span> litres <span class="op">*</span> <span class="num">95.0</span>; }
+  <span class="kw">double</span> <span class="fn">cost</span>(<span class="type">int</span> l, <span class="type">double</span> rate) { <span class="kw">return</span> l<span class="op">*</span>rate; }
+  <span class="type">String</span> <span class="fn">cost</span>(<span class="type">String</span> type) {
+    <span class="kw">return</span> type.<span class="fn">equals</span>(<span class="st">"EV"</span>) <span class="op">?</span> <span class="st">"₹5/km"</span> <span class="op">:</span> <span class="st">"₹7/km"</span>;
+  }
+}</div>
+  </div>
+
+  <div id="tab-c-abs" class="tab-panel">
+    <div class="code-block"><span class="cm">// Abstract Class</span>
+<span class="kw">abstract class</span> <span class="cn">AbstractVehicle</span> {
+  <span class="kw">private</span> <span class="type">String</span> brand;
+  <span class="kw">public abstract void</span> <span class="fn">fuelType</span>();
+  <span class="kw">public abstract void</span> <span class="fn">maxSpeed</span>();
+  <span class="kw">public void</span> <span class="fn">start</span>() {
+    System.out.<span class="fn">println</span>(brand <span class="op">+</span> <span class="st">" starting..."</span>);
+  }
+}
+
+<span class="cm">// Interface — 100% abstraction</span>
+<span class="kw">interface</span> <span class="cn">Drivable</span> {
+  <span class="kw">void</span> <span class="fn">accelerate</span>();
+  <span class="kw">void</span> <span class="fn">brake</span>();
+}
+<span class="kw">interface</span> <span class="cn">Chargeable</span> {
+  <span class="kw">void</span> <span class="fn">charge</span>();
+}
+
+<span class="kw">class</span> <span class="cn">ElectricCar</span> <span class="kw">extends</span> <span class="cn">AbstractVehicle</span>
+                  <span class="kw">implements</span> <span class="cn">Drivable</span>, <span class="cn">Chargeable</span> {
+  <span class="prop">@Override</span> <span class="kw">public void</span> <span class="fn">fuelType</span>()    { System.out.<span class="fn">println</span>(<span class="st">"Electric"</span>); }
+  <span class="prop">@Override</span> <span class="kw">public void</span> <span class="fn">maxSpeed</span>()   { System.out.<span class="fn">println</span>(<span class="st">"250 km/h"</span>); }
+  <span class="prop">@Override</span> <span class="kw">public void</span> <span class="fn">accelerate</span>(){ System.out.<span class="fn">println</span>(<span class="st">"Silent boost!"</span>); }
+  <span class="prop">@Override</span> <span class="kw">public void</span> <span class="fn">brake</span>()      { System.out.<span class="fn">println</span>(<span class="st">"Regen braking"</span>); }
+  <span class="prop">@Override</span> <span class="kw">public void</span> <span class="fn">charge</span>()     { System.out.<span class="fn">println</span>(<span class="st">"Charging..."</span>); }
+}</div>
+  </div>
+
+  <div id="tab-c-main" class="tab-panel">
+    <div class="code-block"><span class="kw">public class</span> <span class="cn">Main</span> {
+  <span class="kw">public static void</span> <span class="fn">main</span>(<span class="type">String</span>[] args) {
+
+    <span class="cm">// Encapsulation demo</span>
+    <span class="cn">Vehicle</span> v <span class="op">=</span> <span class="kw">new</span> <span class="fn">Vehicle</span>(<span class="st">"Toyota"</span>, <span class="num">120</span>);
+    v.<span class="fn">setSpeed</span>(<span class="num">-10</span>); <span class="cm">// Invalid — rejected</span>
+    System.out.<span class="fn">println</span>(v.<span class="fn">getBrand</span>()); <span class="cm">// Toyota</span>
+
+    <span class="cm">// Inheritance demo</span>
+    <span class="cn">ElectricCar</span> ev <span class="op">=</span> <span class="kw">new</span> <span class="fn">ElectricCar</span>(<span class="st">"Tesla"</span>, <span class="num">250</span>);
+    ev.<span class="fn">honk</span>();   <span class="cm">// from Car</span>
+    ev.<span class="fn">charge</span>(); <span class="cm">// from ElectricCar</span>
+
+    <span class="cm">// Polymorphism demo (runtime)</span>
+    <span class="cn">Vehicle</span>[] fleet <span class="op">=</span> {
+      <span class="kw">new</span> <span class="fn">Car</span>(<span class="st">"Honda"</span>, <span class="num">150</span>, <span class="num">4</span>),
+      <span class="kw">new</span> <span class="fn">Truck</span>(<span class="st">"Tata"</span>, <span class="num">100</span>, <span class="num">10.0</span>),
+      ev
+    };
+    <span class="kw">for</span> (<span class="cn">Vehicle</span> x : fleet)
+      x.<span class="fn">describe</span>(); <span class="cm">// different output each!</span>
+
+    <span class="cm">// Abstraction demo</span>
+    <span class="cn">Drivable</span> d <span class="op">=</span> <span class="kw">new</span> <span class="fn">ElectricCar</span>(<span class="st">"BMW"</span>, <span class="num">220</span>);
+    d.<span class="fn">accelerate</span>(); <span class="cm">// hides internal logic</span>
+  }
+}</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════ DIAGRAM ═══════════════ -->
+<section id="diagram">
+  <div class="slabel">// Class Hierarchy</div>
+  <h2 class="stitle">Inheritance <span>Diagram</span></h2>
+  <p class="sdesc">Click any class node to see its fields, methods, and role in the hierarchy.</p>
+  <div class="tree-wrap">
+    <div class="tree">
+
+      <!-- AbstractVehicle -->
+      <div class="tree-row">
+        <div class="tree-node n-abs" onclick="toggleNode('abs-v')">
+          <div class="node-type">«abstract»</div>
+          <div class="node-title">AbstractVehicle</div>
+        </div>
+      </div>
+      <div class="tree-detail" id="nd-abs-v">
+        <div class="tree-detail-inner">
+          <div class="tdi-section"><div class="tdi-title">Fields</div><div class="tdi-code">- brand: String<br>- model: String</div></div>
+          <div class="tdi-section"><div class="tdi-title">Abstract Methods</div><div class="tdi-code">+ fuelType(): void<br>+ maxSpeed(): void</div></div>
+          <div class="tdi-section"><div class="tdi-title">Concrete Methods</div><div class="tdi-code">+ start(): void<br>+ stop(): void</div></div>
+          <div class="tdi-section"><div class="tdi-title">Role</div><div class="tdi-text">Root of the hierarchy. Cannot be instantiated. Forces all children to implement <code>fuelType()</code> and <code>maxSpeed()</code>.</div></div>
+        </div>
+      </div>
+
+      <div class="vline"></div>
+
+      <!-- Vehicle -->
+      <div class="tree-row">
+        <div class="tree-node n-par" onclick="toggleNode('vehicle')">
+          <div class="node-type">class</div>
+          <div class="node-title">Vehicle</div>
+        </div>
+      </div>
+      <div class="tree-detail" id="nd-vehicle">
+        <div class="tree-detail-inner">
+          <div class="tdi-section"><div class="tdi-title">Fields (private)</div><div class="tdi-code">- brand: String<br>- speed: int<br>- fuelLevel: double</div></div>
+          <div class="tdi-section"><div class="tdi-title">Methods</div><div class="tdi-code">+ getBrand(): String<br>+ getSpeed(): int<br>+ setSpeed(int): void<br>+ describe(): void</div></div>
+          <div class="tdi-section"><div class="tdi-title">OOP Concepts</div><div class="tdi-text">Demonstrates <strong>Encapsulation</strong> via private fields and getter/setter methods. Acts as the parent for the full Inheritance chain.</div></div>
+        </div>
+      </div>
+
+      <div class="vline"></div>
+      <div class="hline-wrap" style="width:320px"></div>
+
+      <!-- Car, Bike, Truck row -->
+      <div class="tree-row" style="margin-top:0">
+        <div style="display:flex;flex-direction:column;align-items:center">
+          <div class="vline"></div>
+          <div class="tree-node n-chi" onclick="toggleNode('car')">
+            <div class="node-type">extends Vehicle</div>
+            <div class="node-title">Car</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center">
+          <div class="vline"></div>
+          <div class="tree-node n-chi3" onclick="toggleNode('bike')">
+            <div class="node-type">extends Vehicle</div>
+            <div class="node-title">Bike</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center">
+          <div class="vline"></div>
+          <div class="tree-node n-chi2" onclick="toggleNode('truck')">
+            <div class="node-type">extends Vehicle</div>
+            <div class="node-title">Truck</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detail panels for Car, Bike, Truck -->
+      <div class="tree-detail" id="nd-car">
+        <div class="tree-detail-inner">
+          <div class="tdi-section"><div class="tdi-title">Added Fields</div><div class="tdi-code">- doors: int<br>- ACEnabled: boolean</div></div>
+          <div class="tdi-section"><div class="tdi-title">Added Methods</div><div class="tdi-code">+ honk(): void<br>+ getDoors(): int<br>+ describe(): void ↩ override</div></div>
+          <div class="tdi-section"><div class="tdi-title">OOP Shown</div><div class="tdi-text">Uses <code>super(brand, speed)</code> for Inheritance. <code>@Override describe()</code> demonstrates Polymorphism. Parent of <code>ElectricCar</code>.</div></div>
+        </div>
+      </div>
+      <div class="tree-detail" id="nd-bike">
+        <div class="tree-detail-inner">
+          <div class="tdi-section"><div class="tdi-title">Added Fields</div><div class="tdi-code">- type: String<br>- hasSidecar: boolean</div></div>
+          <div class="tdi-section"><div class="tdi-title">Added Methods</div><div class="tdi-code">+ wheelie(): void<br>+ describe(): void ↩ override</div></div>
+          <div class="tdi-section"><div class="tdi-title">OOP Shown</div><div class="tdi-text">Extends <code>Vehicle</code> with bike-specific features. Overrides <code>describe()</code> to demonstrate Polymorphism.</div></div>
+        </div>
+      </div>
+      <div class="tree-detail" id="nd-truck">
+        <div class="tree-detail-inner">
+          <div class="tdi-section"><div class="tdi-title">Added Fields</div><div class="tdi-code">- loadCapacity: double<br>- axles: int</div></div>
+          <div class="tdi-section"><div class="tdi-title">Added Methods</div><div class="tdi-code">+ loadCargo(double): void<br>+ describe(): void ↩ override</div></div>
+          <div class="tdi-section"><div class="tdi-title">OOP Shown</div><div class="tdi-text">Extends <code>Vehicle</code> with truck-specific behavior. <code>describe()</code> is overridden to demonstrate Polymorphism.</div></div>
+        </div>
+      </div>
+
+      <!-- ElectricCar -->
+      <div style="display:flex;justify-content:flex-start;padding-left:20px">
+        <div class="vline"></div>
+      </div>
+      <div class="tree-row" style="justify-content:flex-start">
+        <div class="tree-node n-chi" style="border-color:rgba(108,99,255,0.5);background:rgba(108,99,255,0.06)" onclick="toggleNode('ecar')">
+          <div class="node-type">extends Car</div>
+          <div class="node-title" style="color:var(--accent)">ElectricCar</div>
+        </div>
+      </div>
+      <div class="tree-detail" id="nd-ecar">
+        <div class="tree-detail-inner">
+          <div class="tdi-section"><div class="tdi-title">Added Fields</div><div class="tdi-code">- batteryLevel: int<br>- range: double</div></div>
+          <div class="tdi-section"><div class="tdi-title">Added Methods</div><div class="tdi-code">+ charge(): void<br>+ getBatteryLevel(): int<br>+ fuelType(): void ↩ abstract</div></div>
+          <div class="tdi-section"><div class="tdi-title">Interfaces</div><div class="tdi-code">implements Drivable<br>implements Chargeable</div></div>
+          <div class="tdi-section"><div class="tdi-title">OOP Shown</div><div class="tdi-text">Multi-level inheritance (Vehicle → Car → ElectricCar). Implements 2 interfaces for Abstraction. All 4 OOP pillars demonstrated in one class!</div></div>
+        </div>
+      </div>
+
+    </div><!-- /tree -->
+  </div><!-- /tree-wrap -->
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════ SUMMARY ═══════════════ -->
+<section id="summary">
+  <div class="slabel">// Quick Reference</div>
+  <h2 class="stitle">Concept <span>Summary</span></h2>
+  <p class="sdesc">All four pillars at a glance — keyword, purpose, and example.</p>
+  <div class="summary-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Pillar</th>
+          <th>Core Idea</th>
+          <th>Java Keyword</th>
+          <th>Example</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="tag t1">Encapsulation</span></td>
+          <td>Hide data, control access</td>
+          <td><code>private, get/set</code></td>
+          <td>BankAccount hides PIN and balance</td>
+        </tr>
+        <tr>
+          <td><span class="tag t2">Inheritance</span></td>
+          <td>Reuse parent class code</td>
+          <td><code>extends, super</code></td>
+          <td>ElectricCar extends Car extends Vehicle</td>
+        </tr>
+        <tr>
+          <td><span class="tag t3">Polymorphism</span></td>
+          <td>One name, many behaviors</td>
+          <td><code>@Override, overload</code></td>
+          <td>Dog.sound() = "Woof", Cat.sound() = "Meow"</td>
+        </tr>
+        <tr>
+          <td><span class="tag t4">Abstraction</span></td>
+          <td>Show what, hide how</td>
+          <td><code>abstract, interface</code></td>
+          <td>TV remote hides internal circuit logic</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>Built with care for Java OOP Class Presentation &nbsp;·&nbsp; <span>Object-Oriented Programming</span></footer>
+
+<script>
+// ── PILLAR TOGGLE ──────────────────────────────────────────
+function togglePillar(id, idx) {
+  var dp = document.getElementById('dp-' + id);
+  var arr = document.getElementById('arr-' + id);
+  var isOpen = dp.classList.contains('open');
+
+  // Close all panels
+  document.querySelectorAll('.detail-panel').forEach(function(p) {
+    p.classList.remove('open');
+  });
+  document.querySelectorAll('.arrow').forEach(function(a) {
+    a.style.transform = 'rotate(0deg)';
+  });
+  document.querySelectorAll('.pillar-card').forEach(function(c) {
+    c.classList.remove('active');
+  });
+
+  if (!isOpen) {
+    dp.classList.add('open');
+    arr.style.transform = 'rotate(90deg)';
+    var cards = document.querySelectorAll('.pillar-card');
+    if (cards[idx]) cards[idx].classList.add('active');
+    setTimeout(function() {
+      dp.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 100);
+  }
+}
+
+// ── TREE NODE TOGGLE ──────────────────────────────────────
+function toggleNode(id) {
+  var nd = document.getElementById('nd-' + id);
+  if (!nd) return;
+  var isOpen = nd.classList.contains('open');
+
+  // Close all tree details
+  document.querySelectorAll('.tree-detail').forEach(function(d) {
+    d.classList.remove('open');
+  });
+
+  if (!isOpen) {
+    nd.classList.add('open');
+  }
+}
+
+// ── TAB SWITCH ────────────────────────────────────────────
+var tabOrder = ['c-enc', 'c-inh', 'c-pol', 'c-abs', 'c-main'];
+
+function switchTab(id) {
+  var btns = document.querySelectorAll('.tab-btn');
+  var panels = document.querySelectorAll('.tab-panel');
+
+  // Deactivate all
+  btns.forEach(function(b) { b.classList.remove('active'); });
+  panels.forEach(function(p) { p.classList.remove('active'); });
+
+  // Activate selected
+  var idx = tabOrder.indexOf(id);
+  if (idx >= 0 && btns[idx]) btns[idx].classList.add('active');
+
+  var panel = document.getElementById('tab-' + id);
+  if (panel) panel.classList.add('active');
+}
+</script>
+</body>
+</html>
